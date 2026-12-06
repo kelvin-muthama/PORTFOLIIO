@@ -155,4 +155,72 @@ if (contactForm) {
             submitButton.textContent = originalText;
         }
     });
-}})
+}});
+
+/* ---------- Christmas extras ---------- */
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // String lights: one bulb per ~44px
+  const lights = document.getElementById("lights");
+  if (lights) {
+    const count = Math.max(8, Math.floor(window.innerWidth / 44));
+    for (let i = 0; i < count; i++) lights.appendChild(document.createElement("li"));
+  }
+
+  // Countdown to Christmas (Africa/Nairobi calendar day is fine; uses visitor's local day)
+  const label = document.getElementById("xmasCountdown");
+  if (label) {
+    const now = new Date();
+    const y = now.getFullYear();
+    const today = new Date(y, now.getMonth(), now.getDate());
+    const xmas = new Date(y, 11, 25);
+    const days = Math.round((xmas - today) / 86400000);
+    if (days > 1) label.textContent = `${days} days to Christmas`;
+    else if (days === 1) label.textContent = "Christmas is tomorrow!";
+    else if (days === 0) label.textContent = "Merry Christmas!";
+    else if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)) label.textContent = "Happy New Year!";
+    else label.textContent = "Season's Greetings";
+  }
+
+  // Snowfall
+  const canvas = document.getElementById("snow");
+  const toggle = document.getElementById("snowToggle");
+  if (!canvas || !toggle) return;
+  const ctx = canvas.getContext("2d");
+  let flakes = [], running = !reduceMotion, raf = 0, w = 0, h = 0;
+
+  const resize = () => {
+    const dpr = window.devicePixelRatio || 1;
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(110, Math.floor(w / 12));
+    flakes = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 2.6 + 0.8, s: Math.random() * 0.8 + 0.4, d: Math.random() * Math.PI * 2
+    }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (const f of flakes) {
+      f.d += 0.01; f.y += f.s; f.x += Math.sin(f.d) * 0.4;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  const setState = (on) => {
+    running = on;
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.setAttribute("aria-label", on ? "Turn snow off" : "Turn snow on");
+    cancelAnimationFrame(raf);
+    ctx.clearRect(0, 0, w, h);
+    if (on) draw();
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  toggle.addEventListener("click", () => setState(!running));
+  setState(running);
+})();

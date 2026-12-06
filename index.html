@@ -6,17 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Portfolio of Kelvin Mutuku Muthama — Data Science student, data analyst, and founder of HOTS FOR DATA." />
-  <title>Kelvin Mutuku Muthama | Data Portfolio</title>
+  <title>Kelvin Mutuku Muthama | Data Portfolio · Season's Greetings</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mountains+of+Christmas:wght@700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <button class="snow-toggle" id="snowToggle" aria-pressed="true" aria-label="Turn snow off" title="Snow on/off">
+    <i data-lucide="snowflake"></i><span>Snow</span>
+  </button>
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#hero" aria-label="Kelvin Muthama home">
@@ -37,14 +41,20 @@
         <a class="button button-small button-orange" href="#contact"><i data-lucide="send"></i> Let's connect</a>
       </div>
     </nav>
+    <ul class="lights" id="lights" aria-hidden="true"></ul>
   </header>
 
   <main>
     <section class="hero section-dark" id="hero">
+      <div class="ornaments" aria-hidden="true">
+        <span class="orn o1"></span><span class="orn o2"></span><span class="orn o3"></span>
+        <span class="orn o4"></span><span class="orn o5"></span>
+      </div>
       <div class="hero-glow glow-one"></div>
       <div class="hero-glow glow-two"></div>
       <div class="container hero-grid">
         <div class="hero-content">
+          <p class="greeting-chip"><i data-lucide="sparkles"></i> <span id="xmasCountdown">Season's Greetings</span></p>
           <p class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & OPPORTUNITIES</p>
           <p class="hello">Hello, I'm</p>
           <h1>Kelvin <span>Mutuku</span><br class="desktop-break"> Muthama.</h1>
@@ -71,20 +81,36 @@
         <div class="hero-visual" aria-label="Portfolio illustration">
           <div class="orbit orbit-large"></div>
           <div class="orbit orbit-small"></div>
-          <div class="hero-monogram">
-            <img class="hero-img" src="assets/my image.jpeg" alt="">
+          <div class="wreath">
+            <div class="hero-monogram">
+              <img class="hero-img" src="assets/my image.jpeg" alt="Kelvin Mutuku Muthama speaking at an event">
+            </div>
+            <span class="berry b1"></span><span class="berry b2"></span><span class="berry b3"></span>
+            <span class="berry b4"></span><span class="berry b5"></span><span class="berry b6"></span>
+            <svg class="bow" viewBox="0 0 120 80" aria-hidden="true">
+              <path d="M60 40 C40 5 8 8 12 34 C15 56 44 52 60 40Z" fill="#c8102e"/>
+              <path d="M60 40 C80 5 112 8 108 34 C105 56 76 52 60 40Z" fill="#c8102e"/>
+              <path d="M60 40 C46 56 36 74 30 78 L48 70 L60 44Z" fill="#a50d26"/>
+              <path d="M60 40 C74 56 84 74 90 78 L72 70 L60 44Z" fill="#a50d26"/>
+              <circle cx="60" cy="40" r="9" fill="#f5b942"/>
+            </svg>
           </div>
           <div class="floating-card card-data"><i data-lucide="chart-no-axes-combined"></i><span><strong>Data →
                 Insight</strong><small>Evidence-led thinking</small></span></div>
           <div class="floating-card card-community"><i data-lucide="users"></i><span><strong>HOTS FOR
                 DATA</strong><small>Learn · Build · Share</small></span></div>
           <div class="visual-caption">Curious mind.<br><span>Practical solutions.</span></div>
+          <svg class="star-twinkle s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg>
+          <svg class="star-twinkle s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg>
         </div>
       </div>
       <div class="container hero-bottom">
         <span><i data-lucide="map-pin"></i> Kenya</span><span><i data-lucide="graduation-cap"></i> Data
           Science</span><span><i data-lucide="heart-pulse"></i> Healthcare analytics interest</span>
       </div>
+      <svg class="snow-drift" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60V32c60-18 120-18 180-4s120 20 180 6 120-26 180-12 120 22 180 10 120-24 180-12 120 20 180 8 120-18 180-6V60z" fill="#fffaf0"/>
+      </svg>
     </section>
 
     <section class="section section-white" id="about">
@@ -384,8 +410,15 @@
       <a class="brand footer-brand" href="#top"><span class="brand-mark">K<span>M</span></span><span
           class="brand-copy"><strong>Kelvin Mutuku Muthama</strong><small>Data Science · Analytics ·
             Community</small></span></a>
-      <p>Built with curiosity and a commitment to keep learning.</p>
+      <p>Built with curiosity and a commitment to keep learning.<br><strong class="merry">Merry Christmas &amp; a bright New Year!</strong></p>
       <a class="back-top" href="#hero">Back to top <i data-lucide="arrow-up"></i></a>
+    </div>
+    <div class="trees" aria-hidden="true">
+      <svg viewBox="0 0 40 56"><path d="M20 2l12 18h-6l10 16h-8l8 14H4l8-14H4l10-16H8z" fill="#1f6b46"/><rect x="17" y="50" width="6" height="6" fill="#6b3f1d"/></svg>
+      <svg viewBox="0 0 40 56"><path d="M20 2l12 18h-6l10 16h-8l8 14H4l8-14H4l10-16H8z" fill="#2a8458"/><rect x="17" y="50" width="6" height="6" fill="#6b3f1d"/></svg>
+      <svg viewBox="0 0 40 56"><path d="M20 2l12 18h-6l10 16h-8l8 14H4l8-14H4l10-16H8z" fill="#1f6b46"/><rect x="17" y="50" width="6" height="6" fill="#6b3f1d"/></svg>
+      <svg viewBox="0 0 40 56"><path d="M20 2l12 18h-6l10 16h-8l8 14H4l8-14H4l10-16H8z" fill="#2a8458"/><rect x="17" y="50" width="6" height="6" fill="#6b3f1d"/></svg>
+      <svg viewBox="0 0 40 56"><path d="M20 2l12 18h-6l10 16h-8l8 14H4l8-14H4l10-16H8z" fill="#1f6b46"/><rect x="17" y="50" width="6" height="6" fill="#6b3f1d"/></svg>
     </div>
     <div class="container footer-bottom"><span>© <span id="year"></span> Kelvin Mutuku Muthama</span><span>Designed with
         HTML, CSS & JavaScript</span></div>
